@@ -1,0 +1,47 @@
+@model CarCenter.Models.Automobil
+
+@{
+    ViewData["Title"] = "Adauga Automobil";
+}
+
+<div class="container mt-3">
+    <div class="card">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Adauga Automobil</h4>
+        </div>
+        <div class="card-body">
+            <form method="post">
+                <div class="mb-3">
+                    <label class="form-label">Model</label>
+                    <input asp-for="Model" class="form-control" />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Marca</label>
+                    <input asp-for="Marca" class="form-control" />
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Pret</label>
+                        <input asp-for="Pret" class="form-control" />
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Numar usi</label>
+                        <input asp-for="NrUsi" class="form-control" />
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Producator</label>
+                    <select asp-for="CodProducator" class="form-select">
+                        @foreach(var p in (IEnumerable<CarCenter.Models.Producator>)ViewData["Producatori"]) {
+                            <option value="@p.CodProducator">@p.Denumire</option>
+                        }
+                    </select>
+                </div>
+                <div class="d-flex gap-2">
+                    <button class="btn btn-success" type="submit">Salveaza</button>
+                    <a class="btn btn-secondary" href="/Automobile">Renunta</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

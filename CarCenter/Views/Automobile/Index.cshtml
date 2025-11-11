@@ -1,0 +1,78 @@
+@model IEnumerable<CarCenter.Models.Automobil>
+
+@{
+    ViewData["Title"] = "Automobile";
+}
+
+<div class="header-hero p-3 mb-3 bg-dark text-white rounded">
+    <div class="container">
+        <h1>Automobile</h1>
+        <p>Explora oferta noastra de masini</p>
+    </div>
+</div>
+
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <a class="btn btn-success" href="/Automobile/Create">Adauga Automobil</a>
+        <div>
+            <a class="btn btn-outline-primary" href="/Automobile/MostExpensive">Cel mai scump automobil</a>
+        </div>
+    </div>
+
+    <div class="car-grid">
+        @foreach(var a in Model)
+        {
+        <div class="car-card">
+            @{ var localImg = $"/images/cars{(a.CodAutomobil %3) +1}.jpg"; }
+            <img src="@localImg" onerror="this.onerror=null;this.src='https://picsum.photos/seed/@a.CodAutomobil/600/300'" alt="@a.Model" />
+            <div class="card-body">
+                <div class="car-title">@a.Model <small class="text-muted">@a.Marca</small></div>
+                <div class="car-meta">Usi: @a.NrUsi &bull; Producator: @a.Producator?.Denumire</div>
+                <div class="d-flex justify-content-between align-items-center">
+                    <div class="car-price">@string.Format(System.Globalization.CultureInfo.CurrentCulture, "{0:C}", a.Pret)</div>
+                    <div>
+                        <a class="btn btn-sm btn-primary" href="/Automobile/Edit/@a.CodAutomobil">Edit</a>
+                        <!-- Button to open producer modal -->
+                        <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#prodModal-@a.CodAutomobil">
+                            Vezi producator
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Producer modal -->
+        <div class="modal fade" id="prodModal-@a.CodAutomobil" tabindex="-1" aria-labelledby="prodModalLabel-@a.CodAutomobil" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="prodModalLabel-@a.CodAutomobil">Detalii: @a.Model</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <img src="@localImg" onerror="this.onerror=null;this.src='https://picsum.photos/seed/modal@a.CodAutomobil/500/300'" alt="@a.Model" class="img-fluid rounded" />
+                            </div>
+                            <div class="col-md-6">
+                                <h6>@a.Model - @a.Marca</h6>
+                                <p><strong>Pret:</strong> @string.Format(System.Globalization.CultureInfo.CurrentCulture, "{0:C}", a.Pret)</p>
+                                <p><strong>Numar usi:</strong> @a.NrUsi</p>
+                                <hr />
+                                <h6>Producator</h6>
+                                <p><strong>Denumire:</strong> @a.Producator?.Denumire</p>
+                                <p><strong>An lansare:</strong> @a.Producator?.AnLansare</p>
+                                <p><strong>Telefon:</strong> @if(!string.IsNullOrEmpty(a.Producator?.Telefon)) { <a href="tel:@a.Producator.Telefon">@a.Producator.Telefon</a> } else { <span>-</span> }</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <a class="btn btn-primary" href="/Automobile/Edit/@a.CodAutomobil">Editeaza automobil</a>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Inchide</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        }
+    </div>
+</div>

@@ -1,0 +1,32 @@
+@model CarCenter.Models.Automobil
+
+@{
+    ViewData["Title"] = "Cel mai scump automobil";
+}
+
+<div class="container mt-4">
+    <div class="card mb-3">
+        <div class="row g-0">
+            <div class="col-md-6">
+                <img src="https://picsum.photos/seed/mostexpensive/@Model.CodAutomobil/800/500" class="img-fluid rounded-start"
+                     alt="@Model.Model">
+            </div>
+            <div class="col-md-6">
+                <div class="card-body">
+                    <h3 class="card-title">@Model.Model <small class="text-muted">@Model.Marca</small></h3>
+                    <p class="card-text"><strong>Pret:</strong> @string.Format(System.Globalization.CultureInfo.CurrentCulture, "{0:C}", Model.Pret)
+                    </p>
+                    <p class="card-text"><strong>Nr usi:</strong> @Model.NrUsi</p>
+                    <hr />
+                    <h5>Producator</h5>
+                    <p><strong>Denumire:</strong> @Model.Producator?.Denumire</p>
+                    <p><strong>An lansare:</strong> @Model.Producator?.AnLansare</p>
+                    <p><strong>Telefon:</strong> @if(!string.IsNullOrEmpty(Model.Producator?.Telefon)) { <a
+                            href="tel:@Model.Producator.Telefon">@Model.Producator.Telefon</a> } else { <span>-</span> }
+                    </p>
+                    <a class="btn btn-primary" href="/Automobile">Inapoi la lista</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

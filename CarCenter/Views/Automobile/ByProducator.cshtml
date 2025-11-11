@@ -1,0 +1,10 @@
+@model CarCenter.Models.Producator
+
+<h2>Automobile produs de @Model.Denumire</h2>
+<ul>
+ @foreach(var a in Model.Automobile)
+ {
+ <li>@a.Model - @a.Pret</li>
+ }
+</ul>
+<p>Total pret: @Model.Automobile.Sum(a => a.Pret)</p>
